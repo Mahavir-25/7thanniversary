@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a0f24">
+<title>Amisha के लिए ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#2a0f24; --bg2:#4a1838; --bg3:#7a2548;
+  --rose:#ff7a9c; --blush:#ffd9e2; --text:#fff3f6; --muted:#f3c3d0;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:'Hind','Noto Sans Devanagari',system-ui,sans-serif;
+  color:var(--text);
+  background:radial-gradient(120% 80% at 50% 0%,var(--bg3) 0%,var(--bg2) 45%,var(--bg1) 100%);
+  user-select:none;-webkit-user-select:none;
+}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fh{position:absolute;bottom:-40px;opacity:0;animation:rise linear forwards}
+@keyframes rise{
+  0%{transform:translateY(0) translateX(0) scale(.7);opacity:0}
+  15%{opacity:.55}
+  100%{transform:translateY(-110vh) translateX(var(--dx)) scale(1.1);opacity:0}
+}
+#progress{
+  position:fixed;top:0;left:0;right:0;z-index:5;
+  display:flex;gap:6px;justify-content:center;
+  padding:calc(env(safe-area-inset-top,0px) + 14px) 22px 0;
+}
+#progress i{flex:1;max-width:48px;height:3px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden;position:relative}
+#progress i::after{content:"";position:absolute;inset:0;background:var(--rose);transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
+#progress i.done::after{transform:scaleX(1)}
+#stage{
+  position:relative;z-index:2;height:100dvh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:calc(env(safe-area-inset-top,0px) + 56px) 26px calc(env(safe-area-inset-bottom,0px) + 28px);
+  max-width:480px;margin:0 auto;
+}
+.card{display:flex;flex-direction:column;gap:22px}
+h1{
+  font-family:'Baloo 2','Hind',sans-serif;font-weight:800;
+  font-size:clamp(28px,8.4vw,38px);line-height:1.25;color:var(--blush);
+  opacity:0;transform:translateY(10px);transition:opacity .8s ease,transform .8s ease;
+}
+h1.show{opacity:1;transform:none}
+.lines{display:flex;flex-direction:column;gap:12px}
+.line{
+  font-size:clamp(18px,5.3vw,21px);line-height:1.6;color:var(--text);font-weight:400;
+  opacity:0;filter:blur(6px);transform:translateY(8px);
+  transition:opacity .9s ease,filter .9s ease,transform .9s ease;
+}
+.line.show{opacity:1;filter:none;transform:none}
+.line.gap{margin-top:10px}
+.line.quote{color:var(--rose);font-weight:600;font-size:clamp(18px,5.4vw,22px)}
+.line.big{font-family:'Baloo 2','Hind',sans-serif;font-weight:800;font-size:clamp(22px,6.6vw,27px);color:var(--blush)}
+.actions{margin-top:14px;min-height:60px;display:flex;flex-direction:column;gap:12px}
+.btn{
+  width:100%;padding:16px 20px;border:0;border-radius:18px;cursor:pointer;
+  font-family:'Baloo 2','Hind',sans-serif;font-weight:600;font-size:19px;color:#3a0f26;
+  background:linear-gradient(135deg,#ffd0dc,var(--rose));
+  box-shadow:0 10px 28px rgba(255,122,156,.35);
+  opacity:0;transform:translateY(14px) scale(.97);
+  transition:opacity .6s ease,transform .6s ease,box-shadow .2s ease;
+  pointer-events:none;
+}
+.btn.show{opacity:1;transform:none;pointer-events:auto;animation:pulse 2.2s ease-in-out 1s infinite}
+.btn:active{transform:scale(.97);box-shadow:0 4px 14px rgba(255,122,156,.3)}
+.btn.ghost{background:transparent;color:var(--muted);box-shadow:none;border:1px solid rgba(255,255,255,.25);font-size:16px;animation:none}
+@keyframes pulse{0%,100%{box-shadow:0 10px 28px rgba(255,122,156,.35)}50%{box-shadow:0 10px 38px rgba(255,122,156,.65)}}
+.card.out{animation:out .45s ease forwards}
+@keyframes out{to{opacity:0;transform:translateY(-14px)}}
+.burst{position:fixed;font-size:26px;pointer-events:none;z-index:9;animation:burst 1.6s ease-out forwards}
+@keyframes burst{
+  0%{transform:translate(0,0) scale(.4);opacity:1}
+  100%{transform:translate(var(--bx),var(--by)) scale(1.3);opacity:0}
+}
+#splash{text-align:center;align-items:center}
+.bigheart{font-size:72px;animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){
+  .fh,.bigheart,.btn.show{animation:none}
+  .line,h1,.btn{transition-duration:.01s}
+}
+</style>
+</head>
+<body>
+<div id="hearts" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+<main id="stage"></main>
+
+<script>
+const slides = [
+  {
+    heading: "Amisha, आज तुम्हारे लिए कुछ बनाया है! ❤️",
+    lines: [
+      "थोड़ा अलग है, थोड़ा खास है...",
+      "और इसमें मेरी बहुत सारी बातें छुपी हैं।",
+      "तो बिना Skip किए पूरा देखना। 🙈"
+    ],
+    button: "अच्छा जी, दिखाओ! ❤️"
+  },
+  {
+    heading: "यकीन होता है? पूरे 7 साल! 🥹",
+    lines: [
+      "कितना कुछ बदल गया इन 7 सालों में...",
+      "लेकिन एक चीज आज भी वही है।",
+      "तुम, मैं और हमारा ये रिश्ता। ❤️"
+    ],
+    button: "हाँ जी, आगे बोलो! 🫶"
+  },
+  {
+    heading: "वैसे एक बात तो माननी पड़ेगी! 😂",
+    lines: [
+      "हमारे झगड़े भी कोई छोटे-मोटे नहीं होते!",
+      "कभी तुम गुस्सा, कभी मैं गुस्सा...",
+      "कभी तुम नहीं समझती, कभी मैं नहीं समझता।",
+      "और कभी-कभी तो दोनों ही अपनी जिद पर अड़ जाते हैं! 😂❤️"
+    ],
+    button: "अच्छा, तो इसमें मेरी गलती है? 😒"
+  },
+  {
+    heading: "लेकिन एक बात सबसे खास है... ❤️",
+    lines: [
+      "हम कितना भी लड़ लें,",
+      "कितना भी गुस्सा हो जाएँ,",
+      "आखिर में एक-दूसरे के पास ही वापस आते हैं।",
+      "क्योंकि प्यार भी तो बहुत करते हैं ना! 🥹"
+    ],
+    button: "हाँ बाबा, बहुत करते हैं! ❤️"
+  },
+  {
+    heading: "Amisha, तुमसे एक बात कहनी है... 🥺",
+    lines: [
+      "मैं Perfect नहीं हूँ।",
+      "मुझसे भी गलतियाँ होती हैं।",
+      "कभी गुस्से में कुछ गलत बोल देता हूँ।",
+      "लेकिन इन सबके बावजूद...",
+      "तुम्हारे लिए मेरा प्यार कभी कम नहीं होता। ❤️"
+    ],
+    button: "मुझे पता है! 🥹"
+  },
+  {
+    heading: "7 साल पूरे... अब 8वाँ साल शुरू! ❤️",
+    lines: [
+      "बस ऐसे ही मेरे साथ बनी रहना।",
+      "झगड़ना भी, रूठना भी...",
+      "लेकिन कभी एक-दूसरे का साथ मत छोड़ना।",
+      "अभी तो बहुत सारी यादें बनानी बाकी हैं।",
+      "और हाँ, आगे भी तुम्हें ही परेशान करना है! 😂❤️"
+    ],
+    button: "हमेशा साथ रहेंगे! 🫶"
+  },
+  {
+    heading: "I Love You, Amisha! ❤️",
+    lines: [
+      "7 साल बीत गए, लेकिन मेरा प्यार आज भी वही है।",
+      { t: "झगड़े कितने भी हों, मेरा दिल हर बार तुम्हें ही चुनता है।", gap: true },
+      { t: "बस पूरी जिंदगी तुम्हारे साथ बितानी है। ❤️", gap: true },
+      { t: "Happy 7th Anniversary, My Love! 🎉", cls: "big", gap: true },
+      { t: "“और अब ये सब पढ़ना बंद करो... अपने बाजू में देखो, मैं यहीं हूँ तुम्हारे पास। 🙈❤️”", cls: "quote", gap: true }
+    ],
+    button: null,
+    final: true
+  }
+];
+
+const stage = document.getElementById('stage');
+const progress = document.getElementById('progress');
+const heartsBox = document.getElementById('hearts');
+let current = 0, timers = [];
+
+slides.forEach(() => progress.appendChild(document.createElement('i')));
+
+function later(fn, ms){ const id = setTimeout(fn, ms); timers.push(id); }
+function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+
+function floatHeart(){
+  const h = document.createElement('span');
+  h.className = 'fh';
+  h.textContent = ['❤️','🩷','💖','💗'][Math.floor(Math.random()*4)];
+  h.style.left = Math.random()*100 + 'vw';
+  h.style.fontSize = (14 + Math.random()*18) + 'px';
+  h.style.setProperty('--dx', (Math.random()*60 - 30) + 'px');
+  const d = 7 + Math.random()*6;
+  h.style.animationDuration = d + 's';
+  heartsBox.appendChild(h);
+  setTimeout(() => h.remove(), d*1000);
+}
+setInterval(floatHeart, 900);
+
+function burst(x, y, n){
+  for(let i=0;i<n;i++){
+    const b = document.createElement('span');
+    b.className = 'burst';
+    b.textContent = ['❤️','🩷','💖','✨'][i%4];
+    const a = Math.random()*Math.PI*2, r = 70 + Math.random()*140;
+    b.style.left = x + 'px'; b.style.top = y + 'px';
+    b.style.setProperty('--bx', Math.cos(a)*r + 'px');
+    b.style.setProperty('--by', Math.sin(a)*r + 'px');
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 1700);
+  }
+}
+
+function showSplash(){
+  stage.innerHTML = `
+    <div class="card" id="splash">
+      <div class="bigheart">❤️</div>
+      <h1 class="show" style="font-size:clamp(26px,7.6vw,34px)">Amisha के लिए,<br>सिर्फ़ तुम्हारे लिए</h1>
+      <div class="actions"><button class="btn" id="startBtn">शुरू करो ❤️</button></div>
+    </div>`;
+  const b = document.getElementById('startBtn');
+  later(() => b.classList.add('show'), 500);
+  b.onclick = e => { burst(e.clientX, e.clientY, 10); renderSlide(0); };
+}
+
+function renderSlide(i){
+  clearTimers();
+  current = i;
+  const s = slides[i];
+  [...progress.children].forEach((el, k) => el.classList.toggle('done', k < i + 1));
+
+  const card = document.createElement('div');
+  card.className = 'card';
+  const h = document.createElement('h1');
+  h.textContent = s.heading;
+  const wrap = document.createElement('div');
+  wrap.className = 'lines';
+  const els = s.lines.map(l => {
+    const o = typeof l === 'string' ? { t: l } : l;
+    const p = document.createElement('p');
+    p.className = 'line' + (o.cls ? ' ' + o.cls : '') + (o.gap ? ' gap' : '');
+    p.textContent = o.t;
+    wrap.appendChild(p);
+    return p;
+  });
+  const actions = document.createElement('div');
+  actions.className = 'actions';
+  let btn = null;
+  if (s.button){
+    btn = document.createElement('button');
+    btn.className = 'btn';
+    btn.textContent = s.button;
+    actions.appendChild(btn);
+  }
+  card.append(h, wrap, actions);
+  stage.innerHTML = '';
+  stage.appendChild(card);
+
+  let t = 300;
+  later(() => h.classList.add('show'), t);
+  t += 1300;
+  els.forEach(p => { later(() => p.classList.add('show'), t); t += 1500; });
+
+  if (btn){
+    later(() => btn.classList.add('show'), t + 200);
+    btn.onclick = e => {
+      burst(e.clientX, e.clientY, 6);
+      card.classList.add('out');
+      setTimeout(() => renderSlide(i + 1), 450);
+    };
+  } else if (s.final){
+    later(() => {
+      for(let k=0;k<4;k++) setTimeout(() => burst(innerWidth*(0.2+Math.random()*0.6), innerHeight*(0.25+Math.random()*0.4), 12), k*350);
+      const r = document.createElement('button');
+      r.className = 'btn ghost';
+      r.textContent = 'फिर से देखो 🔁';
+      actions.appendChild(r);
+      setTimeout(() => r.classList.add('show'), 50);
+      r.onclick = () => { [...progress.children].forEach(el => el.classList.remove('done')); showSplash(); };
+    }, t + 200);
+  }
+}
+
+showSplash();
+</script>
+</body>
+</html>
